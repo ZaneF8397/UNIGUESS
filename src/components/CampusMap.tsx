@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Minus, Plus } from "lucide-react";
+import { useEffect, useState, type ReactNode } from "react";
 import {
   GeoJSON,
   MapContainer,
@@ -17,6 +18,7 @@ interface CampusMapProps {
   focusLandmarkId?: string;
   canGuess: boolean;
   onGuess: (landmarkId: string) => void;
+  mobileMenuItems: ReactNode;
 }
 
 function MapFocus({
@@ -38,12 +40,44 @@ function MapFocus({
   return null;
 }
 
+function MobileMapToolbar({ children }: { children: ReactNode }) {
+  const map = useMap();
+
+  return (
+    <div
+      className="absolute inset-x-0 bottom-0 z-[1100] flex h-[54px] items-center justify-between gap-2 border-t border-[#e7e2eb] bg-[#f7f5ef] px-3 lg:hidden"
+      onClick={(event) => event.stopPropagation()}
+    >
+      <div className="flex items-center gap-2">{children}</div>
+      <div className="flex items-center gap-2">
+        <button
+          type="button"
+          className="map-glass icon-button text-slate-700"
+          aria-label="Zoom in"
+          onClick={() => map.zoomIn()}
+        >
+          <Plus size={18} />
+        </button>
+        <button
+          type="button"
+          className="map-glass icon-button text-slate-700"
+          aria-label="Zoom out"
+          onClick={() => map.zoomOut()}
+        >
+          <Minus size={18} />
+        </button>
+      </div>
+    </div>
+  );
+}
+
 export default function CampusMap({
   campus,
   results,
   focusLandmarkId,
   canGuess,
   onGuess,
+  mobileMenuItems,
 }: CampusMapProps) {
   const cartoApiKey = process.env.NEXT_PUBLIC_CARTO_API_KEY?.trim();
   const [useFallbackTiles, setUseFallbackTiles] = useState(!cartoApiKey);
@@ -108,6 +142,7 @@ export default function CampusMap({
         );
       })}
       <MapFocus campus={campus} focusLandmarkId={focusLandmarkId} />
+      <MobileMapToolbar>{mobileMenuItems}</MobileMapToolbar>
     </MapContainer>
   );
 }

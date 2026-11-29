@@ -227,13 +227,19 @@ h3 {
   color: #49465b;
 }
 
+@media (max-width: 1023px) {
+  .leaflet-bottom {
+    bottom: 54px;
+  }
+
+  .leaflet-control-zoom {
+    display: none;
+  }
+}
+
 @media (max-width: 640px) {
   .search-field {
     font-size: 16px;
-  }
-
-  .leaflet-bottom {
-    bottom: 1px;
   }
 
   .leaflet-right {
