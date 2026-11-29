@@ -73,7 +73,7 @@ export default function CampusMap({
         url={tileUrl}
         attribution={tileAttribution}
         maxZoom={20}
-        subdomains={useCartoTiles ? "abcd" : undefined}
+        subdomains="abcd"
         eventHandlers={
           useCartoTiles
             ? { tileerror: () => setUseFallbackTiles(true) }
