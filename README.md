@@ -1,5 +1,7 @@
 # Uniguess
 
+**[Play the live game](https://zanef8397.github.io/UNIGUESS/)** · [Open the NC State puzzle](https://zanef8397.github.io/UNIGUESS/ncsu/)
+
 Uniguess is a daily campus landmark guessing game built with Next.js App Router,
 TypeScript, Tailwind CSS, Leaflet, and Fuse.js. Daily answers are deterministic
 per campus and local calendar date. Guesses and streaks are stored in the
