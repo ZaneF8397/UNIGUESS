@@ -443,7 +443,7 @@ export default function GameBoard({
             </div>
           </header>
 
-          <aside className="game-panel absolute bottom-3 left-3 z-[500] flex max-h-[58%] w-[min(390px,calc(100%-24px))] flex-col overflow-visible md:bottom-5 md:left-5 md:max-h-[calc(100%-92px)]">
+          <aside className="game-panel absolute left-3 top-16 z-[500] flex max-h-[58%] w-[min(390px,calc(100%-24px))] flex-col overflow-visible md:bottom-5 md:left-5 md:top-auto md:max-h-[calc(100%-92px)]">
             <div className="border-b border-white/10 px-4 pb-3 pt-4 md:px-5">
               <div className="mb-2 flex items-center justify-between gap-2 lg:hidden">
                 <span className="truncate text-[10px] font-semibold uppercase tracking-[0.14em] text-[#7d927e]">
@@ -513,10 +513,7 @@ export default function GameBoard({
                   className="search-field"
                   placeholder="Type or browse buildings..."
                   value={query}
-                  onFocus={() => {
-                    setIsSearchFocused(true);
-                    setMobilePanelExpanded(true);
-                  }}
+                  onFocus={() => setIsSearchFocused(true)}
                   onBlur={() => setIsSearchFocused(false)}
                   onChange={(event) => {
                     setQuery(event.target.value);
