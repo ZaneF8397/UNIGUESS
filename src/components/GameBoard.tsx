@@ -461,7 +461,7 @@ export default function GameBoard({
             </div>
           </header>
 
-          <aside className="game-panel absolute left-3 top-16 z-[500] flex max-h-[58%] w-[min(390px,calc(100%-24px))] flex-col overflow-visible lg:bottom-5 lg:left-5 lg:top-auto lg:max-h-[calc(100%-92px)]">
+          <aside className="game-panel absolute left-3 top-2 z-[500] flex max-h-[58%] w-[min(390px,calc(100%-24px))] flex-col overflow-visible lg:bottom-5 lg:left-5 lg:top-auto lg:max-h-[calc(100%-92px)]">
             <div className="border-b border-white/10 px-4 pb-3 pt-4 md:px-5">
               <div className="mb-2 flex items-center justify-between gap-2 lg:hidden">
                 <span className="truncate text-[10px] font-semibold uppercase tracking-[0.14em] text-[#7d927e]">
