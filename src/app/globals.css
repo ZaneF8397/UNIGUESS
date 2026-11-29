@@ -228,6 +228,10 @@ h3 {
 }
 
 @media (max-width: 640px) {
+  .search-field {
+    font-size: 16px;
+  }
+
   .leaflet-bottom {
     bottom: 1px;
   }
