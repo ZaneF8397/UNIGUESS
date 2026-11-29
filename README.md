@@ -1,0 +1,59 @@
+# Uniguess
+
+Uniguess is a daily campus landmark guessing game built with Next.js App Router,
+TypeScript, Tailwind CSS, Leaflet, and Fuse.js. Daily answers are deterministic
+per campus and local calendar date. Guesses and streaks are stored in the
+player's browser.
+
+## Run locally
+
+```bash
+npm install
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000). The Leaflet map uses
+CARTO's label-free tiles and works without an API key. Attribution to CARTO
+and OpenStreetMap is displayed on the map.
+
+Optional public environment variables are documented in `.env.example`.
+`NEXT_PUBLIC_CARTO_API_KEY` can be used with CARTO tiles. AdSense client and
+slot IDs enable the production banner; without them, Uniguess displays a
+placeholder. Add your approved publisher entry to `public/ads.txt`.
+
+## Deploy to GitHub Pages
+
+The site uses Next.js static export. Pushing to `main` runs
+`.github/workflows/deploy.yml`, builds the `out/` directory, and deploys it to
+GitHub Pages. In repository settings, set **Pages → Build and deployment →
+Source** to **GitHub Actions**. If your default branch is not `main`, update the
+workflow trigger to match it.
+
+The workflow automatically applies the repository subpath for project pages
+(for example, `/uniguess`) and uses the root path for `*.github.io` user or
+organization sites. For a custom domain, set `NEXT_BASE_PATH` to an empty
+string in the workflow build step. Optional public map and AdSense values can
+be added as GitHub Actions variables named `NEXT_PUBLIC_CARTO_API_KEY`,
+`NEXT_PUBLIC_ADSENSE_CLIENT_ID`, and `NEXT_PUBLIC_ADSENSE_SLOT_ID`; these values
+are embedded in the published site and are not secrets.
+
+## Campuses and routes
+
+- `/ncsu` — NC State
+- `/ncsu/practice` — unlimited random-building practice at NC State
+
+Campus content and GeoJSON landmark polygons live in
+`src/data/campuses/{campus}.json`. NC State's building shapes are adapted from
+OpenStreetMap data under the ODbL; visible map attribution is included. The
+NCSU game dataset includes 274 named building and structure landmarks from
+`NCSU.json`; duplicate footprints are grouped by name, and the two large campus
+boundary polygons are excluded. The shared dataset contract is in
+`src/types/campus.ts`.
+
+## Checks
+
+```bash
+npm run lint
+npx tsc --noEmit
+npm run build
+```
