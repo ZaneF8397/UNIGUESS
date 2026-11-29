@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import {
   GeoJSON,
   MapContainer,
@@ -45,8 +45,16 @@ export default function CampusMap({
   canGuess,
   onGuess,
 }: CampusMapProps) {
+  const cartoApiKey = process.env.NEXT_PUBLIC_CARTO_API_KEY?.trim();
+  const [useFallbackTiles, setUseFallbackTiles] = useState(!cartoApiKey);
   const resultById = new Map(results.map((result) => [result.landmarkId, result]));
-  const tileUrl = `https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png?key=${process.env.NEXT_PUBLIC_CARTO_API_KEY || ""}`;
+  const useCartoTiles = Boolean(cartoApiKey) && !useFallbackTiles;
+  const tileUrl = useCartoTiles
+    ? `https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png?key=${encodeURIComponent(cartoApiKey ?? "")}`
+    : "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}";
+  const tileAttribution = useCartoTiles
+    ? '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, &copy; <a href="https://carto.com/attributions">CARTO</a>'
+    : 'Tiles &copy; Esri — Source: Esri, Vantor, Earthstar Geographics, and the GIS User Community; &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>';
 
   return (
     <MapContainer
@@ -61,10 +69,16 @@ export default function CampusMap({
     >
       <ZoomControl position="topright" />
       <TileLayer
+        key={useCartoTiles ? "carto" : "imagery"}
         url={tileUrl}
-        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, &copy; <a href="https://carto.com/attributions">CARTO</a>'
+        attribution={tileAttribution}
         maxZoom={20}
-        subdomains="abcd"
+        subdomains={useCartoTiles ? "abcd" : undefined}
+        eventHandlers={
+          useCartoTiles
+            ? { tileerror: () => setUseFallbackTiles(true) }
+            : undefined
+        }
       />
       {campus.landmarks.map((landmark) => {
         const result = resultById.get(landmark.id);

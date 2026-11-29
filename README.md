@@ -14,14 +14,20 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). The Leaflet map uses
-CARTO's label-free tiles and works without an API key. Attribution to CARTO
-and OpenStreetMap is displayed on the map.
+Open [http://localhost:3000](http://localhost:3000). With
+`NEXT_PUBLIC_CARTO_API_KEY`, the map uses CARTO's label-free tiles. Without a
+key, or if CARTO tiles fail, it falls back to label-free Esri World Imagery.
+The map displays the appropriate provider attribution along with OpenStreetMap
+attribution for the landmark shapes.
 
 Optional public environment variables are documented in `.env.example`.
 `NEXT_PUBLIC_CARTO_API_KEY` can be used with CARTO tiles. AdSense client and
 slot IDs enable the production banner; without them, Uniguess displays a
 placeholder. Add your approved publisher entry to `public/ads.txt`.
+
+For GitHub Pages, add `NEXT_PUBLIC_CARTO_API_KEY` as a GitHub Actions variable
+to use CARTO's pastel basemap. The no-key Esri fallback works without any
+additional configuration.
 
 ## Deploy to GitHub Pages
 
