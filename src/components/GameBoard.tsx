@@ -2,7 +2,17 @@
 
 import dynamic from "next/dynamic";
 import Fuse from "fuse.js";
-import { ArrowLeft, ArrowUpRight, CircleHelp, Flag, Search, Share2, X } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowUpRight,
+  ChevronDown,
+  ChevronUp,
+  CircleHelp,
+  Flag,
+  Search,
+  Share2,
+  X,
+} from "lucide-react";
 import Link from "next/link";
 import { startTransition, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import AdBanner from "@/components/AdBanner";
@@ -180,6 +190,7 @@ export default function GameBoard({
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
   const [isSearchFocused, setIsSearchFocused] = useState(false);
+  const [mobilePanelExpanded, setMobilePanelExpanded] = useState(false);
   const [focusLandmarkId, setFocusLandmarkId] = useState<string>();
   const [showInfo, setShowInfo] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -223,6 +234,7 @@ export default function GameBoard({
       ),
     [game.guesses],
   );
+  const latestGuess = game.guesses[game.guesses.length - 1];
   const isFinished = game.won || game.gaveUp;
   const showSearchResults =
     isSearchFocused && ready && !isFinished && searchResults.length > 0;
@@ -388,6 +400,7 @@ export default function GameBoard({
       targetLandmarkId: nextTargetId,
     }));
     setFocusLandmarkId(undefined);
+    setMobilePanelExpanded(false);
   };
 
   return (
@@ -406,7 +419,7 @@ export default function GameBoard({
               <ArrowLeft size={16} className="text-emerald-300" />
               <span>UNIGUESS</span>
             </Link>
-            <div className="map-glass hidden items-center gap-2 px-4 py-2 text-xs font-medium text-slate-700 sm:flex">
+            <div className="map-glass hidden items-center gap-2 px-4 py-2 text-xs font-medium text-slate-700 lg:flex">
               <span className="h-2 w-2 rounded-full bg-[#a9c7ae]" />
               {mode === "practice" ? "PRACTICE MODE" : "DAILY CAMPUS PUZZLE"}
               <span className="text-slate-400">·</span>
@@ -420,7 +433,7 @@ export default function GameBoard({
               >
                 <CircleHelp size={18} />
               </button>
-              <div className="map-glass hidden items-center gap-2 px-3 text-xs font-semibold text-slate-700 sm:flex">
+              <div className="map-glass hidden items-center gap-2 px-3 text-xs font-semibold text-slate-700 lg:flex">
                 {mode === "practice" ? (
                   <><span>∞</span> endless rounds</>
                 ) : (
@@ -432,25 +445,56 @@ export default function GameBoard({
 
           <aside className="game-panel absolute bottom-3 left-3 z-[500] flex max-h-[58%] w-[min(390px,calc(100%-24px))] flex-col overflow-visible md:bottom-5 md:left-5 md:max-h-[calc(100%-92px)]">
             <div className="border-b border-white/10 px-4 pb-3 pt-4 md:px-5">
-              <p className="eyebrow">
-                {campus.shortName} · {mode === "practice" ? "PRACTICE MODE" : "THE DAILY LANDMARK"}
-              </p>
-              <h1 className="mt-1 text-[19px] font-semibold leading-tight tracking-tight md:text-xl">{campus.name}</h1>
-              <div className="mt-1 flex items-center justify-between gap-2">
-                <p className="text-xs text-slate-400">
-                  {mode === "practice"
-                    ? "Practice with an endless stream of random buildings."
-                    : "Find today's hidden campus landmark."}
-                </p>
-                <Link
-                  className="shrink-0 text-[11px] font-medium text-emerald-300 hover:text-emerald-200"
-                  href={mode === "practice" ? `/${campus.id}` : `/${campus.id}/practice`}
+              <div className="mb-2 flex items-center justify-between gap-2 lg:hidden">
+                <span className="truncate text-[10px] font-semibold uppercase tracking-[0.14em] text-[#7d927e]">
+                  {campus.shortName} · {mode === "practice" ? "Practice" : "Daily"}
+                </span>
+                <button
+                  type="button"
+                  className="flex shrink-0 items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium text-slate-500 hover:bg-white/10"
+                  aria-expanded={mobilePanelExpanded}
+                  aria-controls="game-details"
+                  aria-label={
+                    mobilePanelExpanded
+                      ? "Collapse game details"
+                      : "Expand game details and guess history"
+                  }
+                  onClick={() =>
+                    setMobilePanelExpanded((expanded) => !expanded)
+                  }
                 >
-                  {mode === "practice" ? "Daily game" : "Practice"}
-                </Link>
+                  {mobilePanelExpanded ? "Collapse" : `${game.guesses.length} guesses`}
+                  {mobilePanelExpanded ? (
+                    <ChevronDown size={14} />
+                  ) : (
+                    <ChevronUp size={14} />
+                  )}
+                </button>
+              </div>
+              <div
+                id="game-details"
+                className={`${mobilePanelExpanded ? "block" : "hidden"} lg:block`}
+              >
+                <p className="eyebrow">
+                  {campus.shortName} · {mode === "practice" ? "PRACTICE MODE" : "THE DAILY LANDMARK"}
+                </p>
+                <h1 className="mt-1 text-[19px] font-semibold leading-tight tracking-tight md:text-xl">{campus.name}</h1>
+                <div className="mt-1 flex items-center justify-between gap-2">
+                  <p className="text-xs text-slate-400">
+                    {mode === "practice"
+                      ? "Practice with an endless stream of random buildings."
+                      : "Find today's hidden campus landmark."}
+                  </p>
+                  <Link
+                    className="shrink-0 text-[11px] font-medium text-emerald-300 hover:text-emerald-200"
+                    href={mode === "practice" ? `/${campus.id}` : `/${campus.id}/practice`}
+                  >
+                    {mode === "practice" ? "Daily game" : "Practice"}
+                  </Link>
+                </div>
               </div>
               <form
-                className="relative mt-3"
+                className={`relative ${mobilePanelExpanded ? "mt-3" : "mt-1"} lg:mt-3`}
                 onSubmit={(event) => {
                   event.preventDefault();
                   const selected = searchResults[activeIndex];
@@ -469,7 +513,10 @@ export default function GameBoard({
                   className="search-field"
                   placeholder="Type or browse buildings..."
                   value={query}
-                  onFocus={() => setIsSearchFocused(true)}
+                  onFocus={() => {
+                    setIsSearchFocused(true);
+                    setMobilePanelExpanded(true);
+                  }}
                   onBlur={() => setIsSearchFocused(false)}
                   onChange={(event) => {
                     setQuery(event.target.value);
@@ -536,9 +583,31 @@ export default function GameBoard({
                   </ul>
                 )}
               </form>
+              {!mobilePanelExpanded && latestGuess && (
+                <div className="mt-2 flex items-center justify-between gap-2 lg:hidden">
+                  <span className="flex min-w-0 items-center gap-2 truncate text-xs text-slate-500">
+                    <span
+                      className="h-3 w-3 shrink-0 rounded-sm"
+                      style={{
+                        backgroundColor: latestGuess.color,
+                      }}
+                    />
+                    Last distance: {getDistanceLabel(latestGuess.distanceMeters)}
+                  </span>
+                  <button
+                    type="button"
+                    className="shrink-0 rounded-lg px-2 py-1 text-xs font-medium text-emerald-300 hover:bg-white/10"
+                    onClick={() => setMobilePanelExpanded(true)}
+                  >
+                    History
+                  </button>
+                </div>
+              )}
             </div>
 
-            <div className="flex min-h-0 flex-1 flex-col px-4 py-3 md:px-5">
+            <div
+              className={`${mobilePanelExpanded ? "flex" : "hidden"} min-h-0 flex-1 flex-col px-4 py-3 md:px-5 lg:flex`}
+            >
               <div className="mb-2 flex items-center justify-between">
                 <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-300">Your guesses</h2>
                 <span className="rounded-full bg-white/10 px-2 py-0.5 text-[11px] tabular-nums text-slate-400">{game.guesses.length}</span>
