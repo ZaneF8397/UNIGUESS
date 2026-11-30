@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import Fuse from "fuse.js";
 import {
   ArrowLeft,
+  ArrowUp,
   ArrowUpRight,
   ChevronDown,
   ChevronUp,
@@ -20,11 +21,13 @@ import InfoModal from "@/components/InfoModal";
 import {
   createGuessResult,
   getDailyTarget,
+  getBearingDegrees,
   getDistanceLabel,
   getEmptyGameState,
   getLocalDateString,
   getRandomTarget,
   getYesterday,
+  MAX_MAP_TAPS,
   TEMPERATURE_COLORS,
 } from "@/lib/gameLogic";
 import type {
@@ -160,16 +163,32 @@ function GuessRow({
   result,
   landmark,
   onSelect,
+  directionDegrees,
 }: {
   result: GuessResult;
   landmark: Landmark;
   onSelect: () => void;
+  directionDegrees?: number;
 }) {
   return (
     <button className="guess-row group" onClick={onSelect}>
       <span className="h-3 w-3 shrink-0 rounded-sm" style={{ backgroundColor: result.color }} />
       <span className="min-w-0 flex-1 truncate text-left font-medium text-slate-100">{landmark.name}</span>
       <span className="shrink-0 text-[11px] text-slate-400">{getDistanceLabel(result.distanceMeters)}</span>
+      {directionDegrees !== undefined && (
+        <span
+          aria-label="Direction from your latest guess toward the answer"
+          role="img"
+          title="Direction to answer"
+          className="ml-1 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#e6f0e9] text-[#64836f]"
+        >
+          <ArrowUp
+            aria-hidden="true"
+            size={14}
+            style={{ transform: `rotate(${directionDegrees}deg)` }}
+          />
+        </span>
+      )}
     </button>
   );
 }
@@ -236,6 +255,16 @@ export default function GameBoard({
   );
   const latestGuess = game.guesses[game.guesses.length - 1];
   const isFinished = game.won || game.gaveUp;
+  const latestGuessLandmark = latestGuess
+    ? campus.landmarks.find(({ id }) => id === latestGuess.landmarkId)
+    : undefined;
+  const latestGuessBearing =
+    latestGuess &&
+    latestGuessLandmark &&
+    latestGuess.distanceMeters > 0 &&
+    !isFinished
+      ? getBearingDegrees(latestGuessLandmark.coordinates, target.coordinates)
+      : undefined;
   const showSearchResults =
     isSearchFocused && ready && !isFinished && searchResults.length > 0;
 
@@ -342,7 +371,7 @@ export default function GameBoard({
         !landmark ||
         guessedIds.has(landmarkId) ||
         isFinished ||
-        (inputMethod === "map" && mapTapCount >= 3)
+        (inputMethod === "map" && mapTapCount >= MAX_MAP_TAPS)
       ) {
         return;
       }
@@ -411,7 +440,7 @@ export default function GameBoard({
             campus={campus}
             results={game.guesses}
             focusLandmarkId={focusLandmarkId}
-            canGuess={mapTapCount < 3}
+            canGuess={mapTapCount < MAX_MAP_TAPS}
             onGuess={(landmarkId) => submitGuess(landmarkId, "map")}
             mobileMenuItems={
               <>
@@ -504,7 +533,11 @@ export default function GameBoard({
                       : "Find today's hidden campus landmark."}
                   </p>
                   <Link
-                    className="shrink-0 text-[11px] font-medium text-emerald-300 hover:text-emerald-200"
+                    className={
+                      mode === "practice"
+                        ? "shrink-0 text-[11px] font-medium text-emerald-300 hover:text-emerald-200"
+                        : "inline-flex shrink-0 items-center rounded-lg border border-[#c6d9ca] bg-[#d9e9dc] px-3 py-1.5 text-xs font-bold text-[#3e5a44] shadow-sm transition hover:bg-[#c9dfce] hover:shadow-md"
+                    }
                     href={mode === "practice" ? `/${campus.id}` : `/${campus.id}/practice`}
                   >
                     {mode === "practice" ? "Daily game" : "Practice"}
@@ -555,7 +588,7 @@ export default function GameBoard({
                   aria-autocomplete="list"
                 />
                 <span className="mt-1 block text-[10px] text-slate-500">
-                  Map taps: {mapTapCount}/3 · Type a name for more guesses
+                  Map taps: {mapTapCount}/{MAX_MAP_TAPS} · Type a name for more guesses
                 </span>
                 {query && (
                   <button
@@ -601,6 +634,20 @@ export default function GameBoard({
               {!mobilePanelExpanded && latestGuess && (
                 <div className="mt-2 flex items-center justify-between gap-2 lg:hidden">
                   <span className="flex min-w-0 items-center gap-2 truncate text-xs text-slate-500">
+                    {latestGuessBearing !== undefined && (
+                      <span
+                        aria-label="Direction from your latest guess toward the answer"
+                        role="img"
+                        title="Direction to answer"
+                        className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#e6f0e9] text-[#64836f]"
+                      >
+                        <ArrowUp
+                          aria-hidden="true"
+                          size={14}
+                          style={{ transform: `rotate(${latestGuessBearing}deg)` }}
+                        />
+                      </span>
+                    )}
                     <span
                       className="h-3 w-3 shrink-0 rounded-sm"
                       style={{
@@ -629,7 +676,7 @@ export default function GameBoard({
               </div>
               {sortedGuesses.length === 0 ? (
                 <div className="flex min-h-[72px] flex-1 flex-col items-center justify-center rounded-xl border border-dashed border-white/10 text-center">
-                  <p className="text-xs text-slate-400">Use up to 3 map taps, then type building names</p>
+                  <p className="text-xs text-slate-400">Use up to {MAX_MAP_TAPS} map taps, then type building names</p>
                   <p className="mt-1 text-[11px] text-slate-600">Guesses reveal their distance to the answer</p>
                 </div>
               ) : (
@@ -641,6 +688,11 @@ export default function GameBoard({
                         key={result.landmarkId}
                         result={result}
                         landmark={landmark}
+                        directionDegrees={
+                          result.landmarkId === latestGuess?.landmarkId
+                            ? latestGuessBearing
+                            : undefined
+                        }
                         onSelect={() => setFocusLandmarkId(landmark.id)}
                       />
                     ) : null;

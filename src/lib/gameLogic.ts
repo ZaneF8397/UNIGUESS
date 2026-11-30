@@ -8,6 +8,7 @@ import type {
 } from "@/types/campus";
 
 export const LAUNCH_DATE = "2025-01-01";
+export const MAX_MAP_TAPS = 5;
 
 export const TEMPERATURE_COLORS: Record<TemperatureTier, string> = {
   FOUND: "#79c99b",
@@ -95,6 +96,21 @@ export function haversineDistance(
       Math.cos(toLatitude) *
       Math.sin(longitudeDelta / 2) ** 2;
   return 2 * earthRadiusMeters * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+export function getBearingDegrees(
+  from: Coordinates,
+  to: Coordinates,
+): number {
+  const toRadians = (degrees: number) => (degrees * Math.PI) / 180;
+  const fromLatitude = toRadians(from[1]);
+  const toLatitude = toRadians(to[1]);
+  const longitudeDelta = toRadians(to[0] - from[0]);
+  const y = Math.sin(longitudeDelta) * Math.cos(toLatitude);
+  const x =
+    Math.cos(fromLatitude) * Math.sin(toLatitude) -
+    Math.sin(fromLatitude) * Math.cos(toLatitude) * Math.cos(longitudeDelta);
+  return ((Math.atan2(y, x) * 180) / Math.PI + 360) % 360;
 }
 
 export function getTemperature(distanceMeters: number): {
