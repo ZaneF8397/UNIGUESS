@@ -49,6 +49,8 @@ and are not secrets.
 ## Campuses and routes
 
 - `/ncsu` — NC State
+- `/duke` — Duke University
+- `/unc` — University of North Carolina at Chapel Hill
 - `/ncsu/practice` — unlimited random-building practice at NC State
 
 Campus content and GeoJSON landmark polygons live in

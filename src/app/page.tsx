@@ -4,7 +4,7 @@ import SiteFooter from "@/components/SiteFooter";
 import { campuses } from "@/lib/campuses";
 
 export default function Home() {
-  const campus = campuses.ncsu;
+  const campusList = Object.values(campuses);
 
   return (
     <main className="flex min-h-dvh flex-1 flex-col overflow-hidden bg-[#f7f5ef] text-[#49465b]">
@@ -26,33 +26,36 @@ export default function Home() {
               Know your <span className="text-[#7c9a83]">campus?</span>
             </h1>
             <p className="mx-auto mt-4 max-w-lg text-base leading-7 text-[#777487]">
-              Find a hidden NC State building using the map and distance clues.
+              Find a hidden campus landmark using the map and distance clues.
             </p>
           </div>
 
-          <Link
-            href={`/${campus.id}`}
-            className="group mt-9 rounded-3xl border border-[#e6e1eb] bg-[#fffdfa] p-6 shadow-[0_12px_36px_rgba(70,62,88,0.06)] transition hover:-translate-y-0.5 hover:border-[#c9d8ca] sm:p-8"
-          >
-            <div className="flex items-center justify-between">
-              <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#e6f0e9] text-[#64836f]">
-                <MapPinned size={21} />
-              </span>
-              <span className="rounded-full bg-[#f0edf7] px-3 py-1 text-[11px] font-semibold tracking-wide text-[#77718f]">{campus.shortName}</span>
-            </div>
-            <div className="mt-6 flex items-end justify-between gap-4">
-              <div>
-                <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">NC State</h2>
-                <p className="mt-1 text-sm text-[#777487]">{campus.landmarks.length} campus buildings · Daily and practice modes</p>
-              </div>
-              <span className="flex shrink-0 items-center gap-2 text-sm font-semibold text-[#6e8d77] transition group-hover:gap-3">
-                Play <ArrowRight size={16} />
-              </span>
-            </div>
-          </Link>
+          <div className="mt-9 grid gap-4 sm:grid-cols-2">
+            {campusList.map((campus) => (
+              <Link
+                key={campus.id}
+                href={`/${campus.id}`}
+                className="group rounded-3xl border border-[#e6e1eb] bg-[#fffdfa] p-6 shadow-[0_12px_36px_rgba(70,62,88,0.06)] transition hover:-translate-y-0.5 hover:border-[#c9d8ca]"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#e6f0e9] text-[#64836f]">
+                    <MapPinned size={21} />
+                  </span>
+                  <span className="rounded-full bg-[#f0edf7] px-3 py-1 text-[11px] font-semibold tracking-wide text-[#77718f]">{campus.shortName}</span>
+                </div>
+                <div className="mt-6">
+                  <h2 className="text-lg font-semibold leading-snug tracking-tight">{campus.name}</h2>
+                  <p className="mt-1 text-sm text-[#777487]">{campus.landmarks.length} campus landmarks</p>
+                </div>
+                <span className="mt-5 flex items-center gap-2 text-sm font-semibold text-[#6e8d77] transition group-hover:gap-3">
+                  Play <ArrowRight size={16} />
+                </span>
+              </Link>
+            ))}
+          </div>
           <p className="mt-6 text-center text-sm text-[#858193]">
             Want your campus here?{" "}
-            <a className="text-[#6e8d77] underline decoration-[#c9d8ca] underline-offset-4 hover:text-[#4f7059]" href="mailto:hello@uniguess.app?subject=Campus%20request">Request a campus</a>
+            <a className="text-[#6e8d77] underline decoration-[#c9d8ca] underline-offset-4 hover:text-[#4f7059]" href="mailto:zvfoote@gmail.com?subject=Campus%20request">Request a campus</a>
           </p>
         </section>
         <SiteFooter />
