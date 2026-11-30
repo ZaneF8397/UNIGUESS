@@ -8,7 +8,7 @@ import type {
 } from "@/types/campus";
 
 export const LAUNCH_DATE = "2025-01-01";
-export const MAX_MAP_TAPS = 5;
+export const MAX_MAP_TAPS = 3;
 
 export const TEMPERATURE_COLORS: Record<TemperatureTier, string> = {
   FOUND: "#79c99b",
