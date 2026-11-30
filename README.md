@@ -1,6 +1,6 @@
 # Uniguess
 
-**[Play the live game](https://zanef8397.github.io/UNIGUESS/)** · [Open the NC State puzzle](https://zanef8397.github.io/UNIGUESS/ncsu/)
+**[Play the live game](https://uniguess.app/)** · [Open the NC State puzzle](https://uniguess.app/ncsu/)
 
 Uniguess is a daily campus landmark guessing game built with Next.js App Router,
 TypeScript, Tailwind CSS, Leaflet, and Fuse.js. Daily answers are deterministic
@@ -37,13 +37,14 @@ GitHub Pages. In repository settings, set **Pages → Build and deployment →
 Source** to **GitHub Actions**. If your default branch is not `main`, update the
 workflow trigger to match it.
 
-The workflow automatically applies the repository subpath for project pages
-(for example, `/uniguess`) and uses the root path for `*.github.io` user or
-organization sites. For a custom domain, set `NEXT_BASE_PATH` to an empty
-string in the workflow build step. Optional public map and AdSense values can
-be added as GitHub Actions variables named `NEXT_PUBLIC_CARTO_API_KEY`,
-`NEXT_PUBLIC_ADSENSE_CLIENT_ID`, and `NEXT_PUBLIC_ADSENSE_SLOT_ID`; these values
-are embedded in the published site and are not secrets.
+The workflow builds for the custom domain `uniguess.app`, so `NEXT_BASE_PATH`
+is set to an empty string and routes and assets are served from the domain root.
+To publish under the repository's `github.io` project URL instead, remove that
+override so the config applies the repository subpath automatically. Optional
+public map and AdSense values can be added as GitHub Actions variables named
+`NEXT_PUBLIC_CARTO_API_KEY`, `NEXT_PUBLIC_ADSENSE_CLIENT_ID`, and
+`NEXT_PUBLIC_ADSENSE_SLOT_ID`; these values are embedded in the published site
+and are not secrets.
 
 ## Campuses and routes
 
