@@ -14,20 +14,18 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). With
-`NEXT_PUBLIC_CARTO_API_KEY`, the map uses CARTO's label-free tiles. Without a
-key, or if CARTO tiles fail, it falls back to label-free Esri World Imagery.
-The map displays the appropriate provider attribution along with OpenStreetMap
-attribution for the landmark shapes.
+Open [http://localhost:3000](http://localhost:3000). The map uses CARTO's
+label-free tiles by default and falls back to label-free Esri World Imagery if
+CARTO tiles fail. The map displays the appropriate provider attribution along
+with OpenStreetMap attribution for the landmark shapes.
 
-Optional public environment variables are documented in `.env.example`.
-`NEXT_PUBLIC_CARTO_API_KEY` can be used with CARTO tiles. AdSense client and
-slot IDs enable the production banner; without them, Uniguess displays a
-placeholder. Add your approved publisher entry to `public/ads.txt`.
+Optional public AdSense environment variables are documented in `.env.example`.
+AdSense client and slot IDs enable the production banner; without them,
+Uniguess displays a placeholder. Add your approved publisher entry to
+`public/ads.txt`.
 
-For GitHub Pages, add `NEXT_PUBLIC_CARTO_API_KEY` as a GitHub Actions variable
-to use CARTO's pastel basemap. The no-key Esri fallback works without any
-additional configuration.
+The map uses CARTO's label-free basemap on GitHub Pages without additional
+configuration.
 
 ## Deploy to GitHub Pages
 
@@ -41,10 +39,9 @@ The workflow builds for the custom domain `uniguess.app`, so `NEXT_BASE_PATH`
 is set to an empty string and routes and assets are served from the domain root.
 To publish under the repository's `github.io` project URL instead, remove that
 override so the config applies the repository subpath automatically. Optional
-public map and AdSense values can be added as GitHub Actions variables named
-`NEXT_PUBLIC_CARTO_API_KEY`, `NEXT_PUBLIC_ADSENSE_CLIENT_ID`, and
-`NEXT_PUBLIC_ADSENSE_SLOT_ID`; these values are embedded in the published site
-and are not secrets.
+public AdSense values can be added as GitHub Actions variables named
+`NEXT_PUBLIC_ADSENSE_CLIENT_ID` and `NEXT_PUBLIC_ADSENSE_SLOT_ID`; these values
+are embedded in the published site and are not secrets.
 
 ## Campuses and routes
 

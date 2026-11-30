@@ -79,12 +79,11 @@ export default function CampusMap({
   onGuess,
   mobileMenuItems,
 }: CampusMapProps) {
-  const cartoApiKey = process.env.NEXT_PUBLIC_CARTO_API_KEY?.trim();
-  const [useFallbackTiles, setUseFallbackTiles] = useState(!cartoApiKey);
+  const [useFallbackTiles, setUseFallbackTiles] = useState(false);
   const resultById = new Map(results.map((result) => [result.landmarkId, result]));
-  const useCartoTiles = Boolean(cartoApiKey) && !useFallbackTiles;
+  const useCartoTiles = !useFallbackTiles;
   const tileUrl = useCartoTiles
-    ? `https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png?key=${encodeURIComponent(cartoApiKey ?? "")}`
+    ? "https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png"
     : "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}";
   const tileAttribution = useCartoTiles
     ? '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, &copy; <a href="https://carto.com/attributions">CARTO</a>'
