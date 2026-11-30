@@ -55,7 +55,12 @@ export default function Home() {
           </div>
           <p className="mt-6 text-center text-sm text-[#858193]">
             Want your campus here?{" "}
-            <a className="text-[#6e8d77] underline decoration-[#c9d8ca] underline-offset-4 hover:text-[#4f7059]" href="mailto:zvfoote@gmail.com?subject=Campus%20request">Request a campus</a>
+            <Link
+              className="text-[#6e8d77] underline decoration-[#c9d8ca] underline-offset-4 hover:text-[#4f7059]"
+              href="/contact"
+            >
+              Request a campus
+            </Link>
           </p>
         </section>
         <SiteFooter />

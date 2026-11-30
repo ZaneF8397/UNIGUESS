@@ -24,9 +24,21 @@ export default function InfoModal({ onClose }: { onClose: () => void }) {
         <p className="eyebrow">A little campus curiosity</p>
         <h2 className="mt-2 text-2xl font-semibold tracking-tight text-[#49465b]" id="info-title">How to play</h2>
         <p className="mt-4 leading-7 text-[#666276]">
-          A new campus landmark is picked each day. Guess a building by tapping
-          its outline on the map or searching its name. The warmer the color,
-          the closer you are. Find the landmark to finish today&apos;s puzzle.
+          A new campus landmark is picked each day. Find it by guessing
+          buildings on the map or searching for them by name.
+        </p>
+        <div className="mt-4 rounded-xl bg-[#f3f1f6] p-4 text-sm leading-6 text-[#5b576c]">
+          <p className="font-semibold text-[#49465b]">You get 3 free map taps per puzzle.</p>
+          <p className="mt-1">
+            Each tap guesses the building you select. After all 3 taps, you can
+            keep guessing by searching and submitting building names; typed
+            guesses don&apos;t use map taps.
+          </p>
+        </div>
+        <p className="mt-4 leading-7 text-[#666276]">
+          Every guess shows how far that building is from the answer, and your
+          closest guesses rise to the top of the list. Warmer colors mean
+          you&apos;re closer. Find the exact landmark to solve today&apos;s puzzle.
         </p>
         <div className="mt-5 grid grid-cols-2 gap-2 text-sm text-[#5b576c]">
           <span className="rounded-lg bg-[#f8e5e3] px-3 py-2">🟥 Scorching · under 150 m</span>
