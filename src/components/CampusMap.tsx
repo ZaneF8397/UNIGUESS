@@ -95,7 +95,7 @@ export default function CampusMap({
       center={[campus.center[1], campus.center[0]]}
       zoom={campus.zoom}
       minZoom={14}
-      maxZoom={20}
+      maxZoom={18}
       scrollWheelZoom
       className="h-full w-full bg-[#e8e8e1]"
       zoomControl={false}
@@ -106,7 +106,7 @@ export default function CampusMap({
         key={useCartoTiles ? "carto" : "imagery"}
         url={tileUrl}
         attribution={tileAttribution}
-        maxZoom={20}
+        maxZoom={18}
         subdomains="abcd"
         eventHandlers={
           useCartoTiles
