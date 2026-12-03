@@ -33,7 +33,7 @@ function getCampusMapBounds(campus: CampusData) {
   if (!bounds.isValid()) {
     throw new Error(`Campus "${campus.id}" has no valid landmark bounds.`);
   }
-  return bounds.pad(0.15);
+  return bounds.pad(0.6);
 }
 
 function MapFocus({
