@@ -245,7 +245,7 @@ export default function GameBoard({
           `uniguess_practice_${campus.id}`,
           "practice",
         );
-        const savedGame =
+        const validStoredGame =
           storedGame &&
           storedGame.campusDataVersion === (campus.dataVersion ?? 1) &&
           storedGame.targetLandmarkId &&
@@ -254,14 +254,25 @@ export default function GameBoard({
           )
             ? storedGame
             : null;
-        if (storedGame && !savedGame) {
+        const savedGame =
+          validStoredGame && !validStoredGame.won && !validStoredGame.gaveUp
+            ? validStoredGame
+            : null;
+        if (storedGame && !validStoredGame) {
           console.warn("The saved practice game is outdated; starting a new round.");
         }
+        const nextRoundNumber = validStoredGame
+          ? validStoredGame.puzzleNumber +
+            (validStoredGame.won || validStoredGame.gaveUp ? 1 : 0)
+          : 1;
         const newGame =
           savedGame ??
           {
-            ...createPracticeGameState(campus),
-            targetLandmarkId: getRandomTarget(campus).id,
+            ...createPracticeGameState(campus, nextRoundNumber),
+            targetLandmarkId: getRandomTarget(
+              campus,
+              validStoredGame?.targetLandmarkId,
+            ).id,
           };
         startTransition(() =>
           setGame(savedGame ? refreshGuessColors(newGame) : newGame),
