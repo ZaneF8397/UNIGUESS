@@ -33,5 +33,5 @@ export default async function PracticePage({
   const campus = campuses[campusSlug];
   if (!campus) notFound();
 
-  return <GameBoard campus={campus} mode="practice" />;
+  return <GameBoard key={`practice-${campus.id}`} campus={campus} mode="practice" />;
 }

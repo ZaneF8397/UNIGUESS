@@ -28,5 +28,5 @@ export default async function CampusPage({
   const campus = campuses[campusSlug];
   if (!campus) notFound();
 
-  return <GameBoard campus={campus} />;
+  return <GameBoard key={`daily-${campus.id}`} campus={campus} />;
 }
