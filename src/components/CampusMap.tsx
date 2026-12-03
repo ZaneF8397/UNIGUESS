@@ -144,9 +144,10 @@ export default function CampusMap({
           fillColor: result?.color ?? "#cbd8ce",
           fillOpacity: result ? 0.68 : 0.25,
         };
+        // Leaflet only reads `interactive` when creating a GeoJSON layer.
         return (
           <GeoJSON
-            key={landmark.id}
+            key={`${landmark.id}-${canGuess}`}
             data={landmark.geometry}
             style={style}
             interactive={canGuess}
