@@ -55,6 +55,31 @@ function seededRandom(seed: number): () => number {
   };
 }
 
+function getDailyTargetForDate(
+  campus: CampusData,
+  dateString: string,
+  previousTargetId?: string,
+): Landmark {
+  const random = seededRandom(hashSeed(`${dateString}:${campus.id}`));
+  const target = campus.landmarks[
+    Math.floor(random() * campus.landmarks.length)
+  ];
+  if (
+    target.id !== previousTargetId ||
+    campus.landmarks.length < 2
+  ) {
+    return target;
+  }
+
+  const alternatives = campus.landmarks.filter(
+    ({ id }) => id !== previousTargetId,
+  );
+  const fallbackRandom = seededRandom(
+    hashSeed(`${dateString}:${campus.id}:no-repeat`),
+  );
+  return alternatives[Math.floor(fallbackRandom() * alternatives.length)];
+}
+
 export function getDailyTarget(
   campus: CampusData,
   dateString: string,
@@ -62,8 +87,23 @@ export function getDailyTarget(
   if (campus.landmarks.length === 0) {
     throw new Error(`Campus "${campus.id}" has no landmarks.`);
   }
-  const random = seededRandom(hashSeed(`${dateString}:${campus.id}`));
-  return campus.landmarks[Math.floor(random() * campus.landmarks.length)];
+
+  const launchOrdinal = dateOrdinal(LAUNCH_DATE);
+  const targetOrdinal = dateOrdinal(dateString);
+  if (!Number.isFinite(targetOrdinal) || targetOrdinal < launchOrdinal) {
+    return getDailyTargetForDate(campus, dateString);
+  }
+
+  let target = campus.landmarks[0];
+  let previousTargetId: string | undefined;
+  for (let ordinal = launchOrdinal; ordinal <= targetOrdinal; ordinal += 1) {
+    const currentDate = new Date(ordinal * 86_400_000)
+      .toISOString()
+      .slice(0, 10);
+    target = getDailyTargetForDate(campus, currentDate, previousTargetId);
+    previousTargetId = target.id;
+  }
+  return target;
 }
 
 export function getRandomTarget(
@@ -96,21 +136,6 @@ export function haversineDistance(
       Math.cos(toLatitude) *
       Math.sin(longitudeDelta / 2) ** 2;
   return 2 * earthRadiusMeters * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-}
-
-export function getBearingDegrees(
-  from: Coordinates,
-  to: Coordinates,
-): number {
-  const toRadians = (degrees: number) => (degrees * Math.PI) / 180;
-  const fromLatitude = toRadians(from[1]);
-  const toLatitude = toRadians(to[1]);
-  const longitudeDelta = toRadians(to[0] - from[0]);
-  const y = Math.sin(longitudeDelta) * Math.cos(toLatitude);
-  const x =
-    Math.cos(fromLatitude) * Math.sin(toLatitude) -
-    Math.sin(fromLatitude) * Math.cos(toLatitude) * Math.cos(longitudeDelta);
-  return ((Math.atan2(y, x) * 180) / Math.PI + 360) % 360;
 }
 
 export function getTemperature(distanceMeters: number): {

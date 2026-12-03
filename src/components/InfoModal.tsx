@@ -38,8 +38,7 @@ export default function InfoModal({ onClose }: { onClose: () => void }) {
         </div>
         <p className="mt-4 leading-7 text-[#666276]">
           Every guess shows how far that building is from the answer, and your
-          closest guesses rise to the top of the list. The arrow points from
-          your latest guess toward the answer, and warmer colors mean
+          closest guesses rise to the top of the list. Warmer colors mean
           you&apos;re closer. Find the exact landmark to solve the puzzle.
         </p>
         <div className="mt-5 grid grid-cols-2 gap-2 text-sm text-[#5b576c]">
