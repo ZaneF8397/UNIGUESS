@@ -1,7 +1,7 @@
 "use client";
 
 import { Minus, Plus } from "lucide-react";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import {
   GeoJSON,
   MapContainer,
@@ -9,7 +9,7 @@ import {
   ZoomControl,
   useMap,
 } from "react-leaflet";
-import type { PathOptions } from "leaflet";
+import { geoJSON, latLngBounds, type PathOptions } from "leaflet";
 import type { CampusData, GuessResult } from "@/types/campus";
 
 interface CampusMapProps {
@@ -19,6 +19,21 @@ interface CampusMapProps {
   canGuess: boolean;
   onGuess: (landmarkId: string) => void;
   mobileMenuItems: ReactNode;
+}
+
+function getCampusMapBounds(campus: CampusData) {
+  const bounds = latLngBounds([]);
+  for (const landmark of campus.landmarks) {
+    const landmarkBounds = geoJSON(landmark.geometry).getBounds();
+    if (!landmarkBounds.isValid()) {
+      throw new Error(`Landmark "${landmark.id}" has no valid geometry.`);
+    }
+    bounds.extend(landmarkBounds);
+  }
+  if (!bounds.isValid()) {
+    throw new Error(`Campus "${campus.id}" has no valid landmark bounds.`);
+  }
+  return bounds.pad(0.15);
 }
 
 function MapFocus({
@@ -48,7 +63,7 @@ function MobileMapToolbar({ children }: { children: ReactNode }) {
       className="absolute inset-x-0 bottom-0 z-[1100] flex h-[54px] items-center justify-between gap-2 border-t border-[#e7e2eb] bg-[#f7f5ef] px-3 lg:hidden"
       onClick={(event) => event.stopPropagation()}
     >
-      <div className="flex items-center gap-2">{children}</div>
+      {children && <div className="flex items-center gap-2">{children}</div>}
       <div className="flex items-center gap-2">
         <button
           type="button"
@@ -80,6 +95,10 @@ export default function CampusMap({
   mobileMenuItems,
 }: CampusMapProps) {
   const cartoApiKey = process.env.NEXT_PUBLIC_CARTO_API_KEY?.trim();
+  const campusMapBounds = useMemo(
+    () => getCampusMapBounds(campus),
+    [campus],
+  );
   const [useFallbackTiles, setUseFallbackTiles] = useState(!cartoApiKey);
   const resultById = new Map(results.map((result) => [result.landmarkId, result]));
   const useCartoTiles = Boolean(cartoApiKey) && !useFallbackTiles;
@@ -94,6 +113,8 @@ export default function CampusMap({
     <MapContainer
       center={[campus.center[1], campus.center[0]]}
       zoom={campus.zoom}
+      maxBounds={campusMapBounds}
+      maxBoundsViscosity={1}
       minZoom={14}
       maxZoom={18}
       scrollWheelZoom

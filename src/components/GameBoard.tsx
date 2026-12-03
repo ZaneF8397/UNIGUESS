@@ -3,11 +3,9 @@
 import dynamic from "next/dynamic";
 import Fuse from "fuse.js";
 import {
-  ArrowLeft,
   ArrowUpRight,
   ChevronDown,
   ChevronUp,
-  CircleHelp,
   Flag,
   Search,
   Share2,
@@ -414,55 +412,47 @@ export default function GameBoard({
             focusLandmarkId={focusLandmarkId}
             canGuess={mapTapCount < MAX_MAP_TAPS}
             onGuess={(landmarkId) => submitGuess(landmarkId, "map")}
-            mobileMenuItems={
-              <>
-                <Link
-                  href="/"
-                  className="map-glass flex h-10 items-center gap-2 px-3 text-sm font-semibold tracking-tight"
-                >
-                  <ArrowLeft size={16} className="text-emerald-300" />
-                  <span>UNIGUESS</span>
-                </Link>
-                <button
-                  className="map-glass icon-button text-slate-700"
-                  aria-label="How to play and information"
-                  onClick={() => setShowInfo(true)}
-                >
-                  <CircleHelp size={18} />
-                </button>
-              </>
-            }
+            mobileMenuItems={null}
           />
-          <header className="absolute left-3 right-3 top-3 z-[500] hidden items-center justify-between gap-2 md:left-5 md:right-5 md:top-4 lg:flex">
-            <Link href="/" className="map-glass flex h-10 items-center gap-2 px-3 text-sm font-semibold tracking-tight">
-              <ArrowLeft size={16} className="text-emerald-300" />
-              <span>UNIGUESS</span>
+          <header className="absolute inset-x-0 top-0 z-[1200] flex h-11 items-center border-b border-[#e7e2eb] bg-[#f7f5ef]/95 px-3 text-[11px] text-[#777487] backdrop-blur md:px-5">
+            <Link
+              href="/"
+              className="shrink-0 font-bold tracking-[0.1em] transition-colors hover:text-[#6e8d77]"
+            >
+              UNIGUESS
             </Link>
-            <div className="map-glass hidden items-center gap-2 px-4 py-2 text-xs font-medium text-slate-700 lg:flex">
-              <span className="h-2 w-2 rounded-full bg-[#a9c7ae]" />
-              {mode === "practice" ? "PRACTICE MODE" : "DAILY CAMPUS PUZZLE"}
-              <span className="text-slate-400">·</span>
-              {mode === "practice" ? `ROUND ${game.puzzleNumber}` : `#${game.puzzleNumber}`}
+            <div className="ml-5 hidden items-center gap-2 text-xs font-medium md:flex">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#a9c7ae]" />
+              {mode === "practice"
+                ? `Practice round ${game.puzzleNumber}`
+                : `Daily campus puzzle · #${game.puzzleNumber}`}
             </div>
-            <div className="flex gap-2">
+            <nav
+              aria-label="Game navigation"
+              className="ml-auto flex items-center gap-2.5 font-medium sm:gap-4 sm:text-xs"
+            >
+              <Link
+                href="/"
+                className="transition-colors hover:text-[#6e8d77] hover:underline"
+              >
+                Universities
+              </Link>
+              <Link
+                href={mode === "practice" ? `/${campus.id}` : `/${campus.id}/practice`}
+                className="transition-colors hover:text-[#6e8d77] hover:underline"
+              >
+                {mode === "practice" ? "Daily game" : "Practice"}
+              </Link>
               <button
-                className="map-glass icon-button text-slate-700"
-                aria-label="How to play and information"
+                className="transition-colors hover:text-[#6e8d77] hover:underline"
                 onClick={() => setShowInfo(true)}
               >
-                <CircleHelp size={18} />
+                How to play
               </button>
-              <div className="map-glass hidden items-center gap-2 px-3 text-xs font-semibold text-slate-700 lg:flex">
-                {mode === "practice" ? (
-                  <><span>∞</span> endless rounds</>
-                ) : (
-                  <><span>🔥</span> {game.streak} day streak</>
-                )}
-              </div>
-            </div>
+            </nav>
           </header>
 
-          <aside className="game-panel absolute left-3 top-2 z-[500] flex max-h-[58%] w-[min(390px,calc(100%-24px))] flex-col overflow-visible lg:bottom-5 lg:left-5 lg:top-auto lg:max-h-[calc(100%-92px)]">
+          <aside className="game-panel absolute left-3 top-12 z-[500] flex max-h-[58%] w-[min(390px,calc(100%-24px))] flex-col overflow-visible lg:bottom-5 lg:left-5 lg:top-auto lg:max-h-[calc(100%-92px)]">
             <div className="border-b border-white/10 px-4 pb-3 pt-4 md:px-5">
               <div className="mb-2 flex items-center justify-between gap-2 lg:hidden">
                 <span className="truncate text-[10px] font-semibold uppercase tracking-[0.14em] text-[#7d927e]">
@@ -498,22 +488,12 @@ export default function GameBoard({
                   {campus.shortName} · {mode === "practice" ? "PRACTICE MODE" : "THE DAILY LANDMARK"}
                 </p>
                 <h1 className="mt-1 text-[19px] font-semibold leading-tight tracking-tight md:text-xl">{campus.name}</h1>
-                <div className="mt-1 flex items-center justify-between gap-2">
+                <div className="mt-1">
                   <p className="text-xs text-slate-400">
                     {mode === "practice"
                       ? "Practice with an endless stream of random buildings."
                       : "Find today's hidden campus landmark."}
                   </p>
-                  <Link
-                    className={
-                      mode === "practice"
-                        ? "shrink-0 text-[11px] font-medium text-emerald-300 hover:text-emerald-200"
-                        : "inline-flex shrink-0 items-center rounded-lg border border-[#c6d9ca] bg-[#d9e9dc] px-3 py-1.5 text-xs font-bold text-[#3e5a44] shadow-sm transition hover:bg-[#c9dfce] hover:shadow-md"
-                    }
-                    href={mode === "practice" ? `/${campus.id}` : `/${campus.id}/practice`}
-                  >
-                    {mode === "practice" ? "Daily game" : "Practice"}
-                  </Link>
                 </div>
               </div>
               <form

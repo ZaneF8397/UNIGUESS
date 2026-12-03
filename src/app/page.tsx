@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, Compass, MapPinned } from "lucide-react";
+import CampusStreakBadge from "@/components/CampusStreakBadge";
 import SiteFooter from "@/components/SiteFooter";
 import { campuses } from "@/lib/campuses";
 
@@ -41,7 +42,10 @@ export default function Home() {
                   <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#e6f0e9] text-[#64836f]">
                     <MapPinned size={21} />
                   </span>
-                  <span className="rounded-full bg-[#f0edf7] px-3 py-1 text-[11px] font-semibold tracking-wide text-[#77718f]">{campus.shortName}</span>
+                  <div className="flex flex-wrap items-center justify-end gap-2">
+                    <span className="rounded-full bg-[#f0edf7] px-3 py-1 text-[11px] font-semibold tracking-wide text-[#77718f]">{campus.shortName}</span>
+                    <CampusStreakBadge campusId={campus.id} />
+                  </div>
                 </div>
                 <div className="mt-6">
                   <h2 className="text-lg font-semibold leading-snug tracking-tight">{campus.name}</h2>
