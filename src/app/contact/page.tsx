@@ -1,6 +1,12 @@
 import InfoPageLayout from "@/components/InfoPageLayout";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata = { title: "Contact Uniguess" };
+export const metadata = createPageMetadata({
+  title: "Contact",
+  description:
+    "Contact Uniguess with feedback, landmark corrections, or suggestions for another university campus game.",
+  path: "/contact/",
+});
 
 export default function ContactPage() {
   return (

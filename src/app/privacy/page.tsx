@@ -1,6 +1,12 @@
 import InfoPageLayout from "@/components/InfoPageLayout";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata = { title: "Privacy Policy | Uniguess" };
+export const metadata = createPageMetadata({
+  title: "Privacy Policy",
+  description:
+    "Read the Uniguess privacy policy to learn how browser-based game progress, maps, and advertising are handled.",
+  path: "/privacy/",
+});
 
 export default function PrivacyPage() {
   return (

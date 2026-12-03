@@ -1,6 +1,12 @@
 import InfoPageLayout from "@/components/InfoPageLayout";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata = { title: "About Uniguess" };
+export const metadata = createPageMetadata({
+  title: "About",
+  description:
+    "Learn how Uniguess works: a free daily campus landmark guessing game with map guesses, distance clues, and color hints.",
+  path: "/about/",
+});
 
 export default function AboutPage() {
   return (
