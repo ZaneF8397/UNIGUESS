@@ -173,6 +173,12 @@ function GuessRow({
   );
 }
 
+const campusSeoCopy: Record<string, string> = {
+  ncsu: "North Carolina State University's 191 mapped landmarks span Main, Centennial, and North Campus. Explore Wolfpack landmarks such as the Memorial Belltower, Talley Student Union, D.H. Hill Jr. Library, and Reynolds Coliseum as you search for each day's answer.",
+  duke: "Duke University's 195 mapped landmarks span West, East, and Central Campus. Find your way among iconic places like Duke Chapel, Cameron Indoor Stadium, the Bryan Center, and Sarah P. Duke Gardens while you play.",
+  unc: "The University of North Carolina at Chapel Hill has 288 mapped landmarks to explore. Search for familiar Tar Heel landmarks including the Old Well, Morehead-Patterson Bell Tower, Wilson Library, and Kenan Memorial Stadium.",
+};
+
 export default function GameBoard({
   campus,
   mode = "daily",
@@ -414,8 +420,8 @@ export default function GameBoard({
   };
 
   return (
-    <main className="pastel-game h-dvh overflow-hidden bg-[#f7f5ef] text-[#49465b]">
-      <div className="flex h-full flex-col overflow-hidden">
+    <main className="pastel-game min-h-dvh bg-[#f7f5ef] text-[#49465b]">
+      <div className="flex h-dvh flex-col overflow-hidden">
         <section className="relative min-h-0 flex-1 overflow-hidden">
           <CampusMap
             campus={campus}
@@ -735,6 +741,35 @@ export default function GameBoard({
         </section>
         <AdBanner />
       </div>
+      {mode === "daily" && campusSeoCopy[campus.id] && (
+        <section
+          aria-labelledby="campus-landmarks-heading"
+          className="mx-auto w-full max-w-3xl space-y-3 border-t border-[#e7e2eb] px-5 py-10 text-sm leading-7 text-[#777487] sm:px-8"
+        >
+          <h2
+            id="campus-landmarks-heading"
+            className="text-xl font-semibold text-[#49465b]"
+          >
+            Explore {campus.name} landmarks
+          </h2>
+          <p>{campusSeoCopy[campus.id]}</p>
+          <p>
+            Play other Triangle campuses:{" "}
+            <Link className="font-semibold text-[#6e8d77] underline decoration-[#c9d8ca] underline-offset-4 hover:text-[#4f7059]" href="/ncsu">
+              NCSU
+            </Link>
+            {" · "}
+            <Link className="font-semibold text-[#6e8d77] underline decoration-[#c9d8ca] underline-offset-4 hover:text-[#4f7059]" href="/duke">
+              Duke
+            </Link>
+            {" · "}
+            <Link className="font-semibold text-[#6e8d77] underline decoration-[#c9d8ca] underline-offset-4 hover:text-[#4f7059]" href="/unc">
+              UNC
+            </Link>
+            .
+          </p>
+        </section>
+      )}
     </main>
   );
 }
